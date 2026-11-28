@@ -15,7 +15,7 @@ El programa implementa un sistema completo de gestión de tareas (*CRUD* con val
 
 ---
 
-## Arquitectura e Instrucciones del Contrato (`programa/lib.rs`)
+## Arquitectura e Instrucciones del Contrato (lib.rs)
 
 El contrato define dos estructuras de datos almacenadas *on-chain* y cuatro instrucciones principales:
 
@@ -36,7 +36,7 @@ El contrato define dos estructuras de datos almacenadas *on-chain* y cuatro inst
 
 ## Evidencia de Ejecución *On-Chain*
 
-Las pruebas automatizadas (`tests/anchor.test.ts`) ejecutaron el ciclo de vida completo del contrato en Playnet con resultado exitoso (`1 passing` en 110 ms):
+Las pruebas automatizadas (anchor.test.ts) ejecutaron el ciclo de vida completo del contrato en Playnet con resultado exitoso (`1 passing` en 110 ms):
 
 | Paso | Instrucción Ejecutada | Firma de Transacción (Tx Hash) | Resultado |
 | :--- | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ Las pruebas automatizadas (`tests/anchor.test.ts`) ejecutaron el ciclo de vida c
 | **4** | `eliminar_tarea` | `66VYPJswsMRfH5Uyv65tUpc2ZPUZbyG7cBzxLUFTC1echc5nk7VKwtN8re7ukAKQZUFGWPrb4Vvat8kZXvHwuWM` | Cuenta cerrada y renta recuperada |
 
 ### Captura de Verificación en Solana Playground
-![Evidencia de ejecución en Solana Playground](evidencias/ejecucion_exitosa.png)
+![Evidencia de ejecución en Solana Playground](ejecucion_exitosa.png)
 
 ---
 
