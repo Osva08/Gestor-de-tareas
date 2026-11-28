@@ -1,0 +1,228 @@
+{
+  "address": "92F76DR9XU1MfpjJuM9GPtRV7pfE47rYTm7YEbdGwa8R",
+  "metadata": {
+    "name": "gestor_tareas_v2",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Smart contract gestor de tareas en Solana"
+  },
+  "instructions": [
+    {
+      "name": "inicializar_perfil",
+      "discriminator": [
+        155,
+        198,
+        224,
+        18,
+        97,
+        241,
+        14,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "perfil",
+          "writable": true
+        },
+        {
+          "name": "autor",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "nombre",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "crear_tarea",
+      "discriminator": [
+        108,
+        121,
+        56,
+        202,
+        114,
+        49,
+        189,
+        23
+      ],
+      "accounts": [
+        {
+          "name": "perfil",
+          "writable": true
+        },
+        {
+          "name": "tarea",
+          "writable": true
+        },
+        {
+          "name": "autor",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "titulo",
+          "type": "string"
+        },
+        {
+          "name": "descripcion",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "alternar_estado",
+      "discriminator": [
+        45,
+        190,
+        211,
+        77,
+        132,
+        88,
+        19,
+        204
+      ],
+      "accounts": [
+        {
+          "name": "perfil",
+          "writable": true
+        },
+        {
+          "name": "tarea",
+          "writable": true
+        },
+        {
+          "name": "autor",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "eliminar_tarea",
+      "discriminator": [
+        211,
+        64,
+        102,
+        189,
+        77,
+        12,
+        91,
+        155
+      ],
+      "accounts": [
+        {
+          "name": "tarea",
+          "writable": true
+        },
+        {
+          "name": "perfil"
+        },
+        {
+          "name": "autor",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PerfilUsuario",
+      "discriminator": [
+        202,
+        118,
+        44,
+        19,
+        85,
+        231,
+        60,
+        142
+      ]
+    },
+    {
+      "name": "CuentaTarea",
+      "discriminator": [
+        89,
+        144,
+        210,
+        33,
+        176,
+        98,
+        14,
+        221
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "TareaNoCompletada",
+      "msg": "Solo se pueden eliminar tareas completadas."
+    }
+  ],
+  "types": [
+    {
+      "name": "PerfilUsuario",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "autor",
+            "type": "pubkey"
+          },
+          {
+            "name": "nombre",
+            "type": "string"
+          },
+          {
+            "name": "total_tareas",
+            "type": "u64"
+          },
+          {
+            "name": "tareas_completadas",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CuentaTarea",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "autor",
+            "type": "pubkey"
+          },
+          {
+            "name": "perfil",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "titulo",
+            "type": "string"
+          },
+          {
+            "name": "descripcion",
+            "type": "string"
+          },
+          {
+            "name": "completada",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}
